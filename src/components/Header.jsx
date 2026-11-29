@@ -7,18 +7,18 @@ const NAV = [
 ];
 
 export default function Header({ currentPage, currentUser, logout, onLogin }) {
-    // index.html already applied the saved/preferred theme before first paint;
-    // read it back here so the toggle reflects it.
+    // index.html already applied the saved theme (dark when none is saved)
+    // before first paint; read it back here so the toggle reflects it.
     const [theme, setTheme] = useState(
-        () => document.documentElement.getAttribute('data-theme') || 'light',
+        () => document.documentElement.getAttribute('data-theme') || 'dark',
     );
 
     useEffect(() => {
         document.documentElement.setAttribute('data-theme', theme);
     }, [theme]);
 
-    // Persist only on an explicit toggle. Writing the OS-derived default on
-    // mount would freeze the visitor's system preference at first visit.
+    // Persist only on an explicit toggle, so a visitor who never chose keeps
+    // following the site default.
     const toggleTheme = () => {
         const next = theme === 'light' ? 'dark' : 'light';
         setTheme(next);

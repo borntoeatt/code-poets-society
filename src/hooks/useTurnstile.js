@@ -20,7 +20,7 @@ export function useTurnstile(enabled = true) {
         let cancelled = false;
         const render = () => {
             if (cancelled || !window.turnstile || !containerRef.current || widgetIdRef.current !== null) return;
-            const theme = document.documentElement.getAttribute('data-theme') || 'light';
+            const theme = document.documentElement.getAttribute('data-theme') || 'dark';
             widgetIdRef.current = window.turnstile.render(containerRef.current, {
                 sitekey: TURNSTILE_SITE_KEY,
                 theme,
