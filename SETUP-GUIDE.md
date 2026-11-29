@@ -41,11 +41,26 @@ Run these in the Supabase **SQL Editor**, in order:
 6. `migrations/006_concurrency_and_bounds.sql` — **required**: rate limits
    and username generation are safe under concurrent requests; project
    columns are size-bounded so one row can't break the list page
+7. `migrations/007_admins.sql` — the `admins` table, resolved state on
+   comment reports, and the functions the admin pages call
 
 (`001_add_rate_limiting.sql` is already included in `supabase-schema.sql`.)
 
 On an existing project, run only the migrations you haven't applied yet.
-`004`, `005` and `006` are safe to re-run.
+`004`, `005`, `006` and `007` are safe to re-run.
+
+To make an account an admin, run this in the SQL editor (the browser cannot
+change the table):
+
+```sql
+INSERT INTO public.admins (user_id)
+SELECT id FROM public.profiles WHERE username = '<username>';
+```
+
+After applying `007`, run `migrations/tests/007_admins_selftest.sql` in the
+SQL editor. It creates throwaway rows, checks what a visitor, a member and an
+admin can do, rolls everything back and returns one table; every row should
+say `PASS`.
 
 ### 2. Auth settings
 
