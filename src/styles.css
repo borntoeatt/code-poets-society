@@ -1,16 +1,18 @@
 :root {
-    --ink: #1a1a1a;
-    --paper: #fdfdf8;
-    --accent: #d4af37;
-    --code-green: #2e7d46;
+    /* Light variant of the zinc-and-emerald palette. Dark is the default
+       (index.html sets data-theme before first paint). */
+    --ink: #18181b;
+    --paper: #fafafa;
+    --accent: #10b981;
+    --code-green: #047857;
     --shadow: rgba(0, 0, 0, 0.1);
-    --border: #e0e0d8;
-    --error: #c0392b;
-    --success: #27ae60;
+    --border: #e4e4e7;
+    --error: #b91c1c;
+    --success: #047857;
     --card-bg: #ffffff;
-    --text-secondary: #666666;
+    --text-secondary: #52525b;
     --input-bg: #ffffff;
-    --hover-bg: rgba(46, 125, 70, 0.05);
+    --hover-bg: rgba(4, 120, 87, 0.06);
     /* Text/borders placed ON the green or error surfaces. White passes on the
        darker light-theme accents; the bright dark-theme accents need ink. */
     --on-accent: #ffffff;
@@ -18,19 +20,19 @@
 }
 
 [data-theme="dark"] {
-    --ink: #e8e8e8;
-    --paper: #1a1a1a;
-    --accent: #ffd700;
-    --code-green: #5fd47a;
+    --ink: #f4f4f5;
+    --paper: #09090b;
+    --accent: #10b981;
+    --code-green: #34d399;
     --shadow: rgba(0, 0, 0, 0.5);
-    --border: #333333;
-    --error: #ff6b6b;
-    --success: #51cf66;
-    --card-bg: #242424;
-    --text-secondary: #aaaaaa;
-    --input-bg: #2d2d2d;
-    --hover-bg: rgba(95, 212, 122, 0.1);
-    --on-accent: #1a1a1a;
+    --border: #27272a;
+    --error: #f87171;
+    --success: #34d399;
+    --card-bg: #18181b;
+    --text-secondary: #a1a1aa;
+    --input-bg: #27272a;
+    --hover-bg: rgba(16, 185, 129, 0.1);
+    --on-accent: #09090b;
     --on-accent-bg: rgba(0, 0, 0, 0.08);
 }
 
@@ -451,8 +453,8 @@ input:checked + .slider:before {
     font-size: 0.9rem;
     border: none;
     resize: none;
-    background: #1e1e1e;
-    color: #d4d4d4;
+    background: #18181b;
+    color: #e4e4e7;
 }
 
 .playground-textarea:focus-visible {
