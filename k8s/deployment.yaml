@@ -45,7 +45,7 @@ spec:
         # in .github/workflows/docker.yml after each successful push to main;
         # Argo CD then syncs the new digest. Do not edit by hand unless the
         # workflow is broken.
-        image: dporkov/code-poets-society@sha256:503d72b7905690a4a3c8912887e36b7a84a5b5d3b1d831428937a13dbee2d8e7
+        image: dporkov/code-poets-society@sha256:dc51daed45c3e57f9fb24a88bfac49943a20735ae11e6d43e52503c91516cba9
         # IfNotPresent is correct with digest-pinned images — the digest
         # already guarantees content, no need to re-pull on every restart.
         imagePullPolicy: IfNotPresent
