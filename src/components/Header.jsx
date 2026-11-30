@@ -6,7 +6,7 @@ const NAV = [
     { page: 'playground', label: 'Playground', path: '/playground' },
 ];
 
-export default function Header({ currentPage, currentUser, logout, onLogin }) {
+export default function Header({ currentPage, currentUser, isAdmin, logout, onLogin }) {
     // index.html already applied the saved theme (dark when none is saved)
     // before first paint; read it back here so the toggle reflects it.
     const [theme, setTheme] = useState(
@@ -48,6 +48,7 @@ export default function Header({ currentPage, currentUser, logout, onLogin }) {
                             {label}
                         </a>
                     ))}
+                    {isAdmin && <a href="#/admin" className="nav-link">Admin</a>}
 
                     <label className="theme-switch" title={`Switch to ${nextTheme} mode`}>
                         <input

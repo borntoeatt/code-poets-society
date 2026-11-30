@@ -11,6 +11,10 @@ describe('parseHash', () => {
         ['#/projects/9445a40c-9f5a-480b-b1ad-dec929a14967', { page: 'projects', projectId: '9445a40c-9f5a-480b-b1ad-dec929a14967' }],
         ['#/projects/gh-123', { page: 'projects', projectId: 'gh-123' }],
         ['#/playground', { page: 'playground', projectId: null }],
+        ['#/admin', { page: 'admin', projectId: null, section: 'overview' }],
+        ['#/admin/', { page: 'admin', projectId: null, section: 'overview' }],
+        ['#/admin/reports', { page: 'admin', projectId: null, section: 'reports' }],
+        ['#/admin/nope', { page: 'admin', projectId: null, section: 'overview' }],
         ['#/nope', { page: 'home', projectId: null }],
     ])('%j', (hash, expected) => {
         expect(parseHash(hash)).toEqual(expected);
