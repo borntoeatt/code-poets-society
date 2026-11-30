@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import { useAuth } from './hooks/useAuth.js';
 import { useHashRoute } from './hooks/useHashRoute.js';
+import { useIsAdmin } from './hooks/useIsAdmin.js';
 import Header from './components/Header.jsx';
 import AuthModal from './components/AuthModal.jsx';
 import PasswordRecoveryModal from './components/PasswordRecoveryModal.jsx';
@@ -8,12 +9,20 @@ import HomePage from './pages/HomePage.jsx';
 import ProjectsPage from './pages/ProjectsPage.jsx';
 import PlaygroundPage from './pages/PlaygroundPage.jsx';
 
+// Only admins ever download the panel.
+const AdminApp = lazy(() => import('./admin/AdminApp.jsx'));
+
 const SITE_NAME = 'Code Poets Society';
-const TITLES = { home: 'Collaborate & Create', projects: 'Projects', playground: 'Playground' };
+const TITLES = { home: 'Collaborate & Create', projects: 'Projects', playground: 'Playground', admin: 'Admin' };
 
 export default function App() {
     const auth = useAuth();
     const route = useHashRoute();
+    const adminState = useIsAdmin(auth.currentUser);
+    // #/admin exists for admins only. Everyone else gets the home page there,
+    // exactly as for any other unknown address.
+    const onAdminRoute = route.page === 'admin';
+    const page = onAdminRoute && adminState !== 'yes' ? 'home' : route.page;
     const [showAuthModal, setShowAuthModal] = useState(false);
     const [backendDown, setBackendDown] = useState(false);
     const [recoveryDismissed, setRecoveryDismissed] = useState(false);
@@ -28,7 +37,7 @@ export default function App() {
     // Route changes swap <main> silently otherwise: give each page a title and
     // move focus to the new content so screen readers announce it.
     useEffect(() => {
-        document.title = `${SITE_NAME} - ${TITLES[route.page]}`;
+        document.title = `${SITE_NAME} - ${TITLES[page]}`;
         if (firstRender.current) {
             firstRender.current = false;
             return;
@@ -37,10 +46,18 @@ export default function App() {
         // the user presses Back) keeps focus; don't pull it out from under it.
         if (document.querySelector('[role="dialog"]')) return;
         mainRef.current?.focus();
-    }, [route.page]);
+    }, [page]);
 
-    if (auth.loading) {
+    if (auth.loading || (onAdminRoute && adminState === 'checking')) {
         return <div className="loading">Loading...</div>;
+    }
+
+    if (page === 'admin') {
+        return (
+            <Suspense fallback={<div className="loading">Loading...</div>}>
+                <AdminApp section={route.section} currentUser={auth.currentUser} logout={auth.logout} />
+            </Suspense>
+        );
     }
 
     return (
@@ -58,17 +75,18 @@ export default function App() {
             )}
 
             <Header
-                currentPage={route.page}
+                currentPage={page}
                 currentUser={auth.currentUser}
+                isAdmin={adminState === 'yes'}
                 logout={auth.logout}
                 onLogin={openLogin}
             />
 
             <main ref={mainRef} tabIndex={-1}>
-                {route.page === 'home' && (
+                {page === 'home' && (
                     <HomePage currentUser={auth.currentUser} onLogin={openLogin} onBackendError={onBackendError} />
                 )}
-                {route.page === 'projects' && (
+                {page === 'projects' && (
                     <ProjectsPage
                         currentUser={auth.currentUser}
                         onLogin={openLogin}
@@ -76,7 +94,7 @@ export default function App() {
                         onBackendError={onBackendError}
                     />
                 )}
-                {route.page === 'playground' && <PlaygroundPage />}
+                {page === 'playground' && <PlaygroundPage />}
             </main>
 
             {showAuthModal && <AuthModal auth={auth} onClose={closeLogin} />}
